@@ -1,8 +1,11 @@
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const entry =
-  "I posted in the family group chat after your fourth 2 AM door opening because the leftovers have formally complained about false hope.";
+const entryParts = [
+  "Family alert: Dad opened me four times since 2 AM",
+  "just to stare at the mustard.",
+];
+const entry = entryParts.join(" ").replace(/\s+/g, " ").trim();
 
 function fail(message: string): never {
   console.error(`entry check failed: ${message}`);
