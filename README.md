@@ -9,7 +9,7 @@ Judges You For at 2 AM".
 
 ## Entry
 
-> I posted in the family group chat after your fourth 2 AM door opening because the leftovers have formally complained about false hope.
+> Door alert #4 at 2:14 AM: whoever is standing here, the leftover lasagna did not respawn.
 
 ## How it works
 
@@ -32,7 +32,7 @@ Set `ENTRY_OUT` to choose a different output path, for example
 ## Output
 
 - Default path: `/output/entry.txt`
-- Format: UTF-8 text, 134 characters, exactly one sentence, mode 0644
+- Format: UTF-8 text, 89 characters, exactly one sentence, mode 0644
 - The output is byte-identical to the entry quoted above, with no trailing newline
 
 ## License

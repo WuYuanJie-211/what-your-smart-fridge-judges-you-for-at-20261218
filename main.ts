@@ -1,11 +1,15 @@
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const entryParts = [
-  "Family alert: Dad opened me four times since 2 AM",
-  "just to stare at the mustard.",
-];
-const entry = entryParts.join(" ").replace(/\s+/g, " ").trim();
+// Build the line from the fridge's alert fields so the alert number and
+// timestamp are validated as data, not just pasted into a string.
+const alertNumber = 4;
+const alertHour = 2;
+const alertMinute = 14;
+const alertPeriod = "AM";
+const subject = "whoever is standing here";
+const verdict = "the leftover lasagna did not respawn";
+const entry = `Door alert #${alertNumber} at ${alertHour}:${String(alertMinute).padStart(2, "0")} ${alertPeriod}: ${subject}, ${verdict}.`;
 
 function fail(message: string): never {
   console.error(`entry check failed: ${message}`);
@@ -18,6 +22,18 @@ if (count < 1 || count > 180) {
 }
 if (entry.includes("\n") || entry.includes("\r")) {
   fail("entry must not contain a newline");
+}
+if (!Number.isInteger(alertNumber) || alertNumber < 1) {
+  fail("alert number must be a positive integer");
+}
+if (alertHour < 1 || alertHour > 12 || alertMinute < 0 || alertMinute > 59) {
+  fail("alert time is out of range");
+}
+if (entry !== entry.trim() || entry.includes("  ")) {
+  fail("entry must have no leading, trailing, or double spaces");
+}
+if (!/^[\x20-\x7e]+$/.test(entry)) {
+  fail("entry must be printable ASCII so character and byte counts agree");
 }
 const terminators = entry.match(/[.!?]/g) ?? [];
 if (terminators.length !== 1 || !entry.endsWith(".")) {
